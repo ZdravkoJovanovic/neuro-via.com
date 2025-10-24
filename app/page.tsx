@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   // Fortschritt 0–100 (später per State/Steps steuern)
@@ -34,15 +35,15 @@ export default function Home() {
           </p>
         </div>
 
-        {/* ACTION ROW: links Start-Button, rechts Fortschrittsleiste */}
+        {/* ACTION ROW */}
         <div className="mt-6 flex w-full items-center gap-4">
-          {/* Start-Button (rounded-2xl) */}
-          <button
-            type="button"
-            className="flex font-semibold h-12 w-[158px] items-center justify-center rounded-2xl bg-foreground px-16 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
+          <Link
+            href="/cases"
+            className="flex font-semibold h-12 w-[158px] items-center justify-center bg-foreground px-16 text-background
+                       transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] rounded-none"
           >
             Lösungen
-          </button>
+          </Link>
         </div>
       </main>
     </div>

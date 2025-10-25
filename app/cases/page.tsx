@@ -57,7 +57,7 @@ const STEPS: Step[] = [
         Prüfung: Jahr 1 solide, die folgenden Jahre sehr niedrig verzinst. Insgesamt konservativ und stark zinsabhängig.
       </p>,
       <p key="p3">
-        Entscheidung: Wechsel mit neuro-via in ein Morgan-Stanley-Forstwirtschafts-Mandat (Zielrendite ca. <Em>10 % p.a.</Em>) – langfristig, mit klaren Risiko-/Liquiditätsrahmen.
+        Entscheidung: Wechsel mit neuro-via in ein Morgan-Stanley-Forstwirtschafts-Mandat (Zielrendite ca. <Em>12 % p.a.</Em>) – langfristig, mit klaren Risiko-/Liquiditätsrahmen.
       </p>,
     ],
   },
@@ -73,7 +73,7 @@ const STEPS: Step[] = [
         Analyse: Nettorendite unter Erwartung in Niedrigzinsphasen; Opportunitätskosten gegenüber kapitalmarktnahen Alternativen.
       </p>,
       <p key="p3">
-        Neuaufstellung: Thematisches Investment (Forstwirtschaft) über Morgan Stanley mit Zielgröße ca. <Em>10 % p.a.</Em>, passend zu Horizont und Risikoprofil.
+        Neuaufstellung: Thematisches Investment (Forstwirtschaft) über Morgan Stanley mit Zielgröße ca. <Em>8 % p.a.</Em>, passend zu Horizont und Risikoprofil.
       </p>,
     ],
   },
@@ -98,7 +98,8 @@ export default function CasesPage() {
     d.setFullYear(now.getFullYear() - 7);
     d.setDate(1 + Math.floor(Math.random() * 28));
 
-    const bankName = 'BANK X'; // <- echten Namen einsetzen
+    // Default-Werte; bankName wird je Step unten überschrieben
+    const bankName = '—';
     const firstYearRatePct = 3.0;
     const nextYearsRatePct = 0.25;
     const nextYearsCount = 5;
@@ -115,6 +116,12 @@ export default function CasesPage() {
       stateBonus2018Pct,
     });
   }, []);
+
+  // Bank je Step:
+  const bankByStep: Record<StepKey, string> = {
+    step1: 'Erste Bank',
+    step2: 'Wiener Städtische',
+  };
 
   const step = STEPS.find((s) => s.key === active)!;
 
@@ -165,8 +172,13 @@ export default function CasesPage() {
             </h1>
 
             <div className="mt-4 space-y-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-              {/* Solange nicht gemountet/vars null: nichts rendern, was mismatched */}
-              {mounted && vars ? step.paragraphs(vars) : null}
+              {/* Bis gemountet & Variablen bereit sind: nichts potenziell mismatched rendern */}
+              {mounted && vars
+                ? step.paragraphs({
+                    ...vars,
+                    bankName: bankByStep[active], // <- hier pro Step setzen
+                  })
+                : null}
             </div>
 
             <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-500">
